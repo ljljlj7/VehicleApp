@@ -3,6 +3,18 @@
 Results from the builder (Claude Code) clicking through `acceptance-test.md` in the running app, on a phone-sized screen.
 The empty "Last run" and "Run by" columns in `acceptance-test.md` are for the team's tester to fill in after their own run.
 
+## AI answers (Claude Haiku 5.5 + owner's manual search): 2026-12-02
+
+With an API key (local `.env`, never committed). First run on Claude Opus 5.5 (T1, T2, T3, T5, T6, T13 and a $140 tire
+rotation quote in Chrome): all were AI answers with sources, 7–42 s each; T13 gave 0W-16 but about 4.5 L, while the
+owner's manual says 4.3 L. Then the AI got a "search the owner's manual" tool and the model was switched to the much
+cheaper Claude Haiku 5.5 (at most 3 web searches per question). Re-run, short:
+- T13: 0W-16, 4.3 L with filter (4.0 L without), cites owner's manual p. 498–499. Pass. 6 s, about $0.003.
+- T1: $200 for the air filters is high (typical $100–190 for both; same dealer charged $170), not due by mileage, ask to
+  see the filters; cites manual and Toyota schedule. Pass. 23 s, about $0.018.
+- T3: "No, I would not leave them", red safety warning, cites manual p. 182. Pass. 14 s, about $0.004.
+Not re-run on Haiku: T2, T5, T6 (passed on Opus). The server log prints the cost of every AI question.
+
 ## Skipped services: 2026-11-25
 
 T18 in Chrome at 1280 px: "Correct mileage" to 24,200 km gave one "Overdue: do now" card (8,000 km, overdue by
