@@ -21,12 +21,16 @@ function searchManual(query) {
     .map((p) => {
       const text = p.text.toLowerCase();
       const score = words.reduce((n, w) => n + (text.includes(w) ? 1 + Math.min(text.split(w).length - 2, 3) : 0), 0);
-      return { page: p.page, section: p.section, text: p.text, score };
+      return { page: p.page, section: p.section, text: p.text, pdfPage: p.toyotaPdfPage, score };
     })
     .filter((p) => p.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, 3)
-    .map(({ page, section, text }) => ({ page, section, text: text.slice(0, 2500) }));
+    .map(({ page, section, text, pdfPage }) => ({
+      page, section, text: text.slice(0, 2500),
+      // Toyota's own PDF, opened at this page (its page count differs a little from the printed numbers).
+      url: `${MANUAL.pdfUrl}#page=${pdfPage}`,
+    }));
 }
 
 // True when a key is configured. The SDK reads ANTHROPIC_API_KEY from the environment (.env).
@@ -173,7 +177,7 @@ async function askAI(question, garage) {
     }),
     betaTool({
       name: "search_owner_manual",
-      description: `Search the ${MANUAL.title} (the user's saved car only). Returns up to 3 matching pages with their printed page number. Cite it in sources as {label: "Toyota owner's manual p. N", url: "${MANUAL.url}"}.`,
+      description: `Search the ${MANUAL.title} (the user's saved car only). Returns up to 3 matching pages with their printed page number and a link. Cite a page you used in sources as {label: "Toyota owner's manual p. N", url: <that page's url, exactly as given>}.`,
       inputSchema: {
         type: "object",
         properties: { query: { type: "string", description: 'A few keywords, e.g. "engine oil capacity viscosity"' } },

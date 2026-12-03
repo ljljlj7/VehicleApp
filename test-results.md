@@ -17,6 +17,8 @@ Not re-run on Haiku: T2, T5, T6 (passed on Opus). The server log prints the cost
 AI on/off switch (next to "Check it", shown only when the server has a key), Chrome at 1280 px: off gave a Basic answer
 ("AI answers are switched off") in 0.6 s; on gave an AI answer to T5 (about $0.002). Without a key the server reports
 no AI and the switch stays hidden. No page errors.
+Owner's manual links now open Toyota's own manual PDF at the cited page (each page matched to Toyota's PDF by its
+text). T13 re-run: sources "p. 498" -> PDF page 496, which starts with printed page 498 (Specifications). About $0.003.
 
 ## Skipped services: 2026-11-25
 
