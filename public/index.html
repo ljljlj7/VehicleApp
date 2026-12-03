@@ -54,7 +54,14 @@
           <textarea id="question" rows="3"
             placeholder='Paste what the dealer recommended, e.g. "They quoted $170 to replace my air filters. Is that fair?"'></textarea>
           <p id="question-msg" class="field-msg error" role="alert" hidden></p>
-          <button type="submit" class="primary">Check it</button>
+          <div class="ask-actions">
+            <button type="submit" class="primary">Check it</button>
+            <label class="switch" id="ai-switch" hidden>
+              <input type="checkbox" id="use-ai" role="switch" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>AI answer <span class="switch-hint">(off: quick basic answer)</span></span>
+            </label>
+          </div>
         </form>
         <div id="answer" class="answer" hidden></div>
       </section>

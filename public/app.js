@@ -129,6 +129,9 @@ function renderGarage(garage) {
   document.getElementById("timeline").scrollLeft = 0;
   updateScrollButtons();
 
+  // The AI on/off switch only shows when the server has an API key.
+  document.getElementById("ai-switch").hidden = !garage.ai;
+
   currentGarage = garage;
   renderHistory(garage);
   renderServiceSelect(garage.serviceOptions);
@@ -504,12 +507,13 @@ document.getElementById("ask-form").addEventListener("submit", async (event) => 
   showMsg("question-msg", "", "error");
   const box = document.getElementById("answer");
   const button = event.target.querySelector("button[type=submit]");
+  const useAI = !document.getElementById("ai-switch").hidden && document.getElementById("use-ai").checked;
   button.disabled = true;
-  button.textContent = "Checking… (can take up to a minute)";
+  button.textContent = useAI ? "Checking… (can take up to a minute)" : "Checking…";
   box.replaceChildren(el("p", { className: "note", textContent: "Looking up your car, the service schedule and local prices…" }));
   box.hidden = false;
   try {
-    const { ok, data } = await sendJson("/api/check", "POST", { question });
+    const { ok, data } = await sendJson("/api/check", "POST", { question, useAI });
     if (ok) {
       renderAnswer(data, question);
     } else {

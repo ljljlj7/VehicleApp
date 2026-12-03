@@ -51,6 +51,7 @@ function garageView(db) {
     lastService,
     history: db.history,
     serviceOptions: serviceOptions(db.vehicle),
+    ai: isConfigured(), // the page shows the AI on/off switch only when this is true
   };
 }
 
@@ -97,6 +98,10 @@ app.post("/api/check", async (req, res) => {
 
   if (!isConfigured()) {
     return res.json({ ...check(question, garage), source: "rules", notice: "AI is not set up, so this is a basic answer from built-in sample data." });
+  }
+  // The user switched AI answers off on the page.
+  if (req.body.useAI === false) {
+    return res.json({ ...check(question, garage), source: "rules", notice: "AI answers are switched off, so this is a basic answer from built-in sample data." });
   }
 
   try {

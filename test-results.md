@@ -14,6 +14,9 @@ cheaper Claude Haiku 5.5 (at most 3 web searches per question). Re-run, short:
   see the filters; cites manual and Toyota schedule. Pass. 23 s, about $0.018.
 - T3: "No, I would not leave them", red safety warning, cites manual p. 182. Pass. 14 s, about $0.004.
 Not re-run on Haiku: T2, T5, T6 (passed on Opus). The server log prints the cost of every AI question.
+AI on/off switch (next to "Check it", shown only when the server has a key), Chrome at 1280 px: off gave a Basic answer
+("AI answers are switched off") in 0.6 s; on gave an AI answer to T5 (about $0.002). Without a key the server reports
+no AI and the switch stays hidden. No page errors.
 
 ## Skipped services: 2026-11-25
 
